@@ -25,9 +25,26 @@ test('distinguishes client denial from credential rejection without exposing ups
     if(status===403) assert.match(body,/NVIDIA/)
   }
 })
-const request = (mode, source=origin) => new Request(origin+'/tutor', {
+const request = (mode, source=origin,extra={}) => new Request(origin+'/tutor', {
   method:'POST', headers:{host:'127.0.0.1:8765',origin:source,'Content-Type':'application/json'},
-  body:JSON.stringify({mode})
+  body:JSON.stringify({mode,...extra})
+})
+test('feedback uses a focused exercise and never returns the request as feedback',async()=>{
+  const input={problem:'Partition {1,5,6,10}. Give a witness and explain how you chose the target.',response:'someting',lesson:['Unrelated graph notes'],reference:'The total is 22.'}
+  const run=content=>tutor(request('feedback',origin,input),'test-secret',async(url,opts)=>{
+    const prompt=JSON.parse(opts.body).messages[1].content
+    assert.ok(prompt.includes(input.problem) && prompt.includes(input.response))
+    assert.doesNotMatch(prompt,/Unrelated graph notes|"mode"|The total is 22/)
+    return reply(content)(url,opts)
+  })
+  const echo=JSON.stringify({mode:'feedback',...input},null,2)
+  for(const text of [echo,'```json\n'+echo+'\n```','Here is the request: '+echo]){
+    const result=await run(text)
+    assert.equal(result.status,502)
+    assert.doesNotMatch(await result.text(),/someting|graph notes/)
+  }
+  assert.deepEqual(await (await run('{"feedback":"Try adding the numbers."}')).json(),{text:'Try adding the numbers.'})
+  assert.equal((await run('{1,10} and {5,6} each total 11.')).status,200)
 })
 const reply = content => async (_, options) => {
   assert.equal(_, 'https://integrate.api.nvidia.com/v1/chat/completions')
