@@ -314,7 +314,7 @@ function toggle(x){v=v.includes(x)?v.filter(a=>a!==x):v.concat(x);draw()}
 function pump(n,x){v[n]=x;if(n===0){v[1]=0;v[2]=1}v[2]=Math.min(v[2],v[0]-v[1]);draw()}
 function loadWord(e){let raw=e.value,caret=e.selectionStart;v=raw.replace(i===7?/[^ab]/g:i===8?/[^0]/g:/[^01]/g,'');start();el('word').focus();el('word').setSelectionRange(caret,caret);if(raw!==v)el('msg').textContent='Allowed symbols · '+(i===7?'a,b':i===8?'0':'0,1')}
 function checkPattern(){el('msg').textContent=([/01$/,/^0*10*$/,/^(01)*$/][round].test(v)?'✓ Match':'✕ No match')+' · '+['Must end in 01','Exactly one 1','Only complete 01 pairs, including zero pairs'][round]}
-const live=['http://127.0.0.1:8765','http://localhost:8765'].includes(location.origin)
+const live=location.protocol==='https:'||location.protocol==='http:'
 let historyAI=[],lastQuiz=''
 function mountTutor(){
 historyAI=[];lastQuiz=''

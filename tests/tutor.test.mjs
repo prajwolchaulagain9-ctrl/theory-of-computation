@@ -3,6 +3,19 @@ import assert from 'node:assert/strict'
 import { tutor } from '../lib/tutor.mjs'
 
 const origin = 'http://127.0.0.1:8765'
+test('Vercel accepts same-origin HTTPS only and reports missing deployment configuration', async()=>{
+  const domain='theory-of-computation-nine.vercel.app'
+  const hosted=(source,host=domain)=>new Request('https://'+host+'/tutor',{
+    method:'POST',headers:{host,origin:source,'Content-Type':'application/json'},
+    body:JSON.stringify({mode:'hint'})
+  })
+  const prod='https://'+domain
+  assert.equal((await tutor(hosted(prod),'test-secret',reply('Hint'))).status,200)
+  assert.match(await (await tutor(hosted(prod))).text(),/Vercel/)
+  assert.equal((await tutor(hosted('http://'+domain))).status,403)
+  assert.equal((await tutor(hosted('https://other.vercel.app'))).status,403)
+  assert.equal((await tutor(hosted('https://other.vercel.app','other.vercel.app'))).status,403)
+})
 test('distinguishes client denial from credential rejection without exposing upstream text', async()=>{
   for (const [reason,status] of [['denied access',403],['retired',410],['quota',429],['invalid key',401]]) {
     const result = await tutor(request('ask'),'test-secret',async()=>Response.json({error:{message:reason+' test-secret'}},{status}))

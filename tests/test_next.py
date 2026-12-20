@@ -4,7 +4,26 @@ import shutil
 import subprocess
 import time
 import socket
+from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+def test_vercel_buttons():
+    origin='https://theory-of-computation-nine.vercel.app'
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel='msedge')
+        page=browser.new_page()
+        page.set_default_timeout(5000)
+        page.route(origin+'/',lambda route: route.fulfill(
+            content_type='text/html; charset=utf-8',body=Path('index.html').read_bytes()))
+        page.route(origin+'/tutor',lambda route: route.fulfill(json={'text':'Check parity.'}))
+        page.goto(origin+'/')
+        assert page.get_by_text('AI hint', exact=True).count()==3
+        page.locator('section textarea').first.fill('All the numbers are even.')
+        page.get_by_text('Check my reasoning',exact=True).first.click()
+        page.wait_for_selector('#advice0 p:text("Check parity.")')
+        page.locator('.c1').click()
+        assert page.get_by_text('Explain my choice with AI').is_visible()
+        browser.close()
 
 
 def test_next_dev():
