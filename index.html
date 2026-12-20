@@ -1,0 +1,400 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>State Shift • Theory of Computation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#202820;font:17px/1.55 'Segoe UI',sans-serif}aside{position:fixed;width:274px;inset:0 auto 0 0;padding:32px 22px;background:#19231f;color:white;overflow:auto}main{margin-left:274px;padding:36px 6vw 80px;max-width:1270px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d6d9cd;padding-bottom:20px}b.logo{font:bold 26px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:12px}small,label,header,.tag{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}aside small{display:block;color:#bfed80;margin:28px 8px 10px}button,input,select{font:600 16px 'Segoe UI',sans-serif;color:inherit;background:white;padding:11px 17px;border:1px solid #adb5a8;border-radius:9px;cursor:pointer}button:hover{box-shadow:0 0 0 2px #769856}aside button{width:100%;text-align:left;background:none;border:none;color:#ced5cf;font-size:15px;padding:11px 8px}aside span{font:13px Consolas;margin-right:12px}.active,.green{background:#c0f487;color:#17251a}progress{width:100%;height:10px;accent-color:#b7ef83}h1{font:bold clamp(38px,4.7vw,68px)/1.04 Arial;letter-spacing:-.055em;margin:14px 0}h2{letter-spacing:-1px;font-size:26px;margin:0 0 10px}p{max-width:76ch;margin:12px 0 22px}.lead{font-size:20px;color:#505950}.lab{position:relative;background:radial-gradient(#c1cfb5 .85px,transparent 1px) 0 0/15px 15px,#eaf3de;border:1px solid #aec19e;border-radius:20px;padding:26px 30px;margin:26px 0 32px}.tag{color:#426139}.screen{font:bold clamp(19px,2.4vw,33px)/1.5 Consolas,monospace;overflow-wrap:anywhere;margin:22px 0}.tile{font:bold 26px Consolas;width:60px;height:60px;border:2px solid;box-shadow:0 4px #233126;margin:4px}.dark{background:#202c25;color:white;border-color:#202c25}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input{width:155px}section,details{border-top:1px solid #ced2c8;padding:20px 0}summary{cursor:pointer;font-weight:bold}a{color:#385c34;text-underline-offset:4px}footer{margin-top:30px}output{display:block;margin-top:16px;font-weight:600}.bot{width:88px;height:68px;position:absolute;right:25px;top:18px}.lab h2{padding-right:86px;margin-top:8px}#menu{display:none}aside p{font-size:14px;margin:26px 6px 0}button:disabled{opacity:.5;cursor:default}
+@media(max-width:820px){aside{display:none;width:100%;position:relative}aside.open{display:block}main{margin:0;padding:22px 5vw}#menu{display:block}.lab{padding:20px}.bot{width:64px;right:14px}.tile{width:44px;height:48px;padding:5px}header{font-size:10px}}
+sup{float:right;font:12px Consolas;margin-top:4px}aside{padding:20px 15px}aside small{margin:16px 8px 4px}aside button{padding:9px 8px}aside p{margin:14px 6px 0}.worked{background:#f0efe6;padding:24px;border-left:4px solid #59784a;margin-bottom:32px}.worked p:last-child{margin:0}textarea{width:100%;min-height:100px;font:inherit;padding:14px;border:1px solid #a9b3a4;border-radius:10px;resize:vertical}h3{margin:6px 0 15px}details{padding:10px 0;border:0}summary{color:#375830;margin-bottom:5px}.choice{display:block;margin:9px 0;text-align:left;width:100%}.choice:disabled{opacity:1}section{margin-top:22px}td,th{padding:7px}input[type=checkbox]{width:23px;height:23px;accent-color:#326030}select{max-width:100%}table{margin-bottom:16px}body{overflow-wrap:anywhere}#quiz{scroll-margin:20px}.actions a{font-size:15px}#notice{color:#883722}mark{background:#ffcd79}
+</style>
+<aside id=nav></aside><main><header><button id=menu onclick="nav.classList.toggle('open');scrollTo(0,0)">☰ Lessons</button>Theory of Computation <span id=count></span></header><div id=notice></div><article id=page></article></main>
+<script>
+const lessons=`Find the subset|1|30|Can you make 12?|Pick numbers that add to exactly 12. Each tile can be used once. You’re solving a decision problem.|A problem is a rule for a whole family of questions. An instance gives specific data. Subset Sum asks whether some subset meets a target. One winning subset proves YES. To prove NO by exhaustive search you must rule out every subset. With n distinct tiles there are 2ⁿ choices because each tile is in or out.|Search asks you to produce the subset. Counting asks how many work. Optimization asks for the best allowed result. Partition asks for two equal sums, so try Subset Sum with half the total. In a graph, vertices are places and edges are connections. A Hamiltonian cycle visits every vertex once and returns home. Traveling Salesman minimizes the tour cost. Add a budget to turn that into a yes/no question.|How many subsets do five distinct tiles have, including the empty one?|32/25/10|Multiply two choices five times. The empty subset is the all-out choice.|Can {2,4,8} make 9? Prove your answer without listing subsets.|No. Even numbers always sum to an even number.
+Logic & sets|1|35|Test a promise|“If I study, I pass.” Toggle the two facts. Find the only situation that breaks the promise.|A ⇒ B is ¬A ∨ B. AND needs both, OR needs at least one, XOR needs exactly one and ↔ needs matching truth values. The contrapositive ¬B ⇒ ¬A says the same thing. The converse B ⇒ A can fail.|For A={1,2}, B={2,3}, union collects {1,2,3}, intersection keeps {2}, A∖B leaves {1}. Complement means everything outside A in the chosen universe. ∅ is a subset of every set. The power set lists all subsets. A function gives each input exactly one output. Its image on a set collects those outputs. ∀ means every and ∃ means at least one.|How do you disprove “every student passed”?|Find one who failed/Find one who passed/Show everyone failed is required|Negating ∀ gives ∃ with the condition negated. One counterexample is enough.|List the power set of {a,b}.|{∅,{a},{b},{a,b}}. Distinguish a member from a subset.
+DFA basics|2|45|The parity machine|Predict whether the machine will accept. Step through each bit. The goal is an even number of ones.|An alphabet Σ is a finite set of symbols. A string is a sequence, ε has length zero, Σ* includes all finite strings including ε. A language is a subset of Σ*. Encode instances as strings and the YES instances form a language.|A deterministic finite automaton (Q,Σ,δ,q₀,F) has states, input alphabet, transition function, start state and accepting states. Every state needs exactly one destination per symbol. Here Q={Even,Odd}, start Even, F={Even}. Zero stays, one switches. After each prefix the state records its parity. Only check acceptance at the end.|What happens on ε here?|Accept/Reject/Undefined|No moves occur. Even is already accepting.|Design a DFA for strings ending in 1.|Start in No. From either state 1 goes to Yes and 0 to No. Only Yes accepts.
+NFA to DFA|3|50|Follow every path|Catch strings ending in 01. Watch the set of active states as the machine guesses where the last two symbols start.|An NFA can follow zero or more edges per symbol. One surviving accepting path suffices after all input. A loops on both bits and can also take 0 to B. B takes 1 to C. C accepts and has no exits. A failed guess disappears.|Subset construction makes each active set one DFA state. Start with the ε-closure of the start state (all states reachable using zero or more free moves). For each symbol union all destinations then take ε-closure again. Repeat for new sets. Mark sets intersecting F. The empty set traps dead paths. At most 2ⁿ sets exist. A DFA is an NFA with singleton destinations, so both recognize exactly the regular languages.|Which states remain after 001?|{A,C}/{C}/{A,B,C}|After either zero you have A and B. On 1, A stays and B reaches C.|Write the reachable DFA rows in order 0 then 1.|A → AB,A. AB → AB,AC. AC → AB,A. Only AC accepts. Here AB means {A,B}.
+Regular expressions|3|45|Read the pattern|Try to match each expression. Change the input and predict the verdict before checking.|Union ∪ offers alternatives. Concatenation places words side by side. Star repeats zero or more times. Star binds first, then concatenation, then union. ∅ matches nothing, ε matches the empty word and ∅*={ε}. (0∪1)*01 allows any prefix followed by 01.|Build an ε-NFA with a single edge for each literal. For union branch freely to either start. For concatenation link the first finish to the second start by ε. For star allow bypass and loop back by ε. In reverse, add a fresh start and finish with ε links. Merge parallel edges by union. Removing state k in a GNFA updates each edge ij to Rᵢⱼ ∪ Rᵢₖ(Rₖₖ)*Rₖⱼ. Missing edges mean ∅. Eliminate until only start and finish remain.|Enter k on a, loop on b, leave on c. What path label replaces this route?|ab*c/(abc)*/abc*|Only b can repeat. Even ac is possible.|Give a pattern for exactly one 1 among zeros.|0*10*. The two runs are independent.
+Pumping lemma|4|55|Break the loop|Choose p, then remove the highlighted loop from aᵖbᵖ. Try different splits.|Assume L={aⁿbⁿ : n≥0} is regular. A DFA with p states visits p+1 states counting the start over the first p symbols. Two visits coincide by pigeonhole. The intervening nonempty loop can run any number of times.|For every sufficiently long word w in L (length ≥ p) there must exist w=xyz with length(xy)≤p, length(y)>0 and xyⁱz in L for every integer i≥0. To contradict this, let the opponent choose p. Choose aᵖbᵖ. For EVERY legal split y contains only a’s. Set i=0. Fewer a’s than b’s remain, impossible. The simulator illustrates this general argument. Passing the lemma alone cannot prove regularity.|Who controls the split in a nonregularity proof?|Your opponent/You always choose y/The input alphabet|You must defeat every legal split. You can choose i after seeing the split.|Prove {0ⁿ1ⁿ : n≥0} nonregular by pumping up.|Choose 0ᵖ1ᵖ. Every legal y is one or more zeros. At i=2 zeros outnumber ones, contradicting the lemma.
+Grammars|5|40|Grow a word|Build aaabbb from S. Each expansion adds a matching pair. Finish by erasing S.|A context-free grammar (V,Σ,R,S) has variables, terminal symbols, rules and a start variable. Replace one variable at a time until only terminals remain. S → aSb or ε generates exactly aⁿbⁿ. Each expansion wraps a around the left and b around the right. Any n works by expanding n times.|A parse tree roots at S. Each rule gives the children, and reading leaves left to right gives the word, ignoring ε. Two distinct parse trees for one word mean ambiguity. Right-linear rules like S → aS or b give regular languages (here a*b). General context-free rules can nest.|What does two expansions then ε produce?|aabb/abab/aaSbb|S ⇒ aSb ⇒ aaSbb ⇒ aabb. S is a variable, so you must finish.|Design a grammar for binary palindromes including odd lengths.|S → 0S0 or 1S1 or 0 or 1 or ε. Matching outer symbols preserve symmetry.
+Pushdown automata|5|40|Stack the letters|Test aⁿbⁿ with a stack. Try aabb, abab and the empty string.|A pushdown automaton is a finite controller with a last-in, first-out stack. A transition can read a symbol or ε, inspect the top and replace it with a string. Here each a pushes X. On the first b switch to popping. Underflow or another a after switching means rejection. Accept at the end if only the bottom marker remains.|A nondeterministic PDA recognizes exactly the context-free languages. To simulate a grammar, push S, guess expansions with the leftmost symbol on top, then match terminals against input. For w#wᴿ push w, switch at # and pop matching symbols. Without a separator a nondeterministic machine can guess the midpoint. CFLs allow union, concatenation and star but are not generally closed under intersection or complement.|Why reject abab despite equal counts?|An a occurs in pop mode/The stack never empties/Two pairs are too many|The finite controller checks order. The stack checks counts.|How would you handle aⁿbaⁿ?|Push for each initial a, switch on exactly one b, then pop per a. Require the switch and an empty stack at end.
+Turing machines|6|45|Run the tape|Is the number of zeros a power of two? Step through one tape action at a time. Try lengths 1, 3, 4 and 6.|A Turing machine has finite states, input and tape alphabets, transitions, a start and distinct accept and reject states. Each step reads one cell, writes a symbol, moves left or right and changes state. Unlike a stack the tape lets you revisit and edit old data.|This machine leaves the first live zero, crosses out every second one and skips ×. Exactly one live zero means success. Zero or an odd count above one fails. Otherwise rewind and repeat on half as many zeros. Each successful round shrinks the problem, so it halts. Multiple tapes and nondeterminism preserve computability. The Church–Turing thesis identifies effective mechanical procedures with TM computation.|Why reject six zeros?|Three remain after one pass/Six is odd/Two remain after one pass|6 → 3. An odd value greater than one cannot be halved evenly.|How can a deterministic machine explore a branching computation fairly?|Explore configurations breadth first. A single infinite path cannot hide a finite accepting branch.
+Decidability|7|50|Flip the prediction|Suppose a perfect program predicts acceptance. Feed a contrarian its own code. Try both predictions.|A decider halts on every input. A recognizer accepts every member but may reject or loop on outsiders. A universal TM simulates encoded machine M on w. This recognizes A_TM, the pairs where M accepts w. Simulation alone cannot tell you when a run will loop forever.|Suppose H decides acceptance. Define D on code x to reject if H says machine x accepts x, and accept otherwise. On D’s own code either prediction contradicts D. Thus A_TM is undecidable. To reduce A_TM to HALT, ask a hypothetical halting decider whether M halts on w. If no, reject. If yes, simulate to completion and report its answer. This would decide A_TM, so HALT is undecidable too.|To prove a new problem B undecidable, which direction works?|Known undecidable A reduces to B/B reduces to A/B reduces to itself|A solver for B must let you solve the impossible A. A reduction in the opposite direction gives no such contradiction.|Why is the complement of A_TM unrecognizable?|If both sides had recognizers, alternate their steps until one accepts. Exactly one must eventually accept, giving a decider. That contradicts the diagonal proof.`.split('\n').map(s=>s.split('|'))
+const el=id=>document.getElementById(id),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',bot='<svg class="bot" viewBox="0 0 88 68" shape-rendering="crispEdges"><path fill="#202c25" d="M40 4h8v12h24v8h8v12h7v14h-7v8h-8v6H16v-6H8v-8H1V36h7V24h8v-8h24Z"/><path fill="#bafa79" d="M16 25h56v30H16zM38 1h12v8H38z"/><path fill="#17251a" d="M26 32h7v10h-7zM55 32h7v10h-7zM37 45h14v4H37z"/></svg>'
+const units=`Decide, search, optimize
+Start with a small map. A–B–C–D–A is a cycle with costs 2,3,4,1. Add diagonals A–C and B–D, each costing 9. A tour must use four edges. The four cheapest edges already form a tour, so 10 is both achievable and a lower bound. That proves optimality. A budget of 9 gives NO and 10 gives YES.
+A graph G=(V,E) stores vertices and edges. In an undirected graph {A,B}={B,A}. In a directed one (A,B) means A→B only. Degree counts incident edges. A path without repeated vertices is simple. A Hamiltonian cycle covers vertices, whereas an Euler circuit uses every edge exactly once. Check which objects the question asks you to cover.
+Partition {1,5,6,10}. Give a witness and explain how you chose the target.
+Sum all entries before searching.
+The total is 22. Equal groups must each make 11. Choose {1,10}. Its complement {5,6} automatically works. Odd totals fail immediately for integer inputs.
+Can two-cell dominoes cover an 8×8 board with opposite corners removed?
+Track something every domino preserves.
+Both removed corners share a color. The board now has 30 squares of one color and 32 of the other. Each domino covers one of each, so a cover is impossible. This is an invariant argument.
+Which request is optimization?|Find the cheapest tour|Does a tour exist?|List all tours|Count legal tours|An objective ranks feasible solutions. Only the cheapest-tour request asks for the best value.
+Which is an instance?|Can {2,5} make 7?|Subset Sum|Graph coloring in general|The definition of a tour|An instance fixes all input data.
+An undirected triangle has how many edges?|3|6|2|9|Each of three unordered pairs occurs once.
+Can {1,2,4,8} be partitioned equally?|No|Yes, split at 4|Yes, isolate 8|Only if reordered|15 is odd. No two equal integer sums add to 15.
+A graph has a vertex of degree 1 and at least three vertices. Hamiltonian cycle?|Impossible|Guaranteed|Only with even size|Always if connected|A cycle needs two distinct incident edges at every visited vertex in a simple undirected graph.
+How many subsets of {1,2,3,4} sum to 5?|2|1|3|4|The witnesses are {1,4} and {2,3}. Even the three smallest already exceed 5.
+Show a map with weighted edges, then contrast a tour witness, a cost lower bound and a budget test. Pause for a partition puzzle.
+~
+Read the symbols
+Write {x ∈ ℤ : 0 ≤ x < 3} as {0,1,2}. Here ℤ means integers and ∈ means “is a member of”. Write A ⊆ B when every member of A belongs to B. The size |A| counts unique members. A×B contains all ordered pairs, so |A×B|=|A||B|. De Morgan’s law says the complement of a union is the intersection of the complements. An element outside both sets explains why.
+For f:{1,2,3}→{a,b} with outputs a,b,a, the domain contains three inputs, the codomain two possible outputs. The image of {1,3} is {a}. All targets are hit (surjective), but 1 and 3 collide (not injective). A bijection needs both properties. For quantifiers, ∀x ∃y allows a different y per x. Over integers y=x+1 proves ∀x ∃y (y>x). No single integer beats every x.
+Construct the truth table of implication and XOR in order TT, TF, FT, FF.
+A false premise never breaks a promise.
+Implication gives T,F,T,T. XOR gives F,T,T,F. AND gives T,F,F,F. OR gives T,T,T,F. Equivalence is the negation of XOR.
+Negate “every input has some accepting path” precisely.
+Move negation inside one quantifier at a time.
+There exists an input for which every path fails to accept. First ∀ becomes ∃, then ∃ becomes ∀. A single failed path on one input would be insufficient.
+A={1,2}, B={2,3}. Find B∖A.|{3}|{1}|{2}|{1,3}|Start in B and remove entries also found in A.
+Which is equivalent to P ⇒ Q?|¬Q ⇒ ¬P|Q ⇒ P|¬P ⇒ ¬Q|P ∧ Q|Both the original and contrapositive fail only for P true and Q false.
+How many functions map three inputs into two outputs?|8|6|9|5|Each input independently picks one of two targets, giving 2³.
+What is |P(∅)| for power set P?|1|0|2|Undefined|The empty set has one subset, itself.
+Which formula negates P ∧ Q?|¬P ∨ ¬Q|¬P ∧ ¬Q|P ∨ Q|P ⇒ Q|At least one false operand defeats AND.
+Which map is a bijection from {1,2} to {a,b}?|1→b and 2→a|Both map to a|Only 1 maps to a|1 maps to both|Every input has one output and each output has one preimage.
+Animate truth tables, set regions and mapping arrows. Contrast quantifier orders using integers.
+~
+Design states from memory
+To recognize strings containing 01, remember how close you are. A means no match and no trailing zero. B means no match but a trailing zero. C means found. In columns 0,1 the rows are A→B,A and B→B,C and C→C,C. Start A, accept C. Trace 0010 as A→B→B→C→C. For ending in 01, C must instead forget success on further input. Try both in the builder.
+Combine two complete DFAs by tracking a pair (p,q). Update both on each symbol. For intersection require both accepting, for union either and for difference the first alone accepting. Complement swaps final and nonfinal states after adding any missing transitions to a rejecting sink. To prove a design, state what each state means, check ε, then show each transition preserves the meaning. This induction covers every length.
+Design a DFA for binary numbers divisible by 3, treating ε as zero.
+Appending bit b turns value v into 2v+b.
+Store remainder r. In columns 0,1 the rows are 0→0,1 and 1→2,0 and 2→1,2. Start and accept 0. For 110 the remainders are 0→1→0→0, agreeing with decimal 6.
+How many binary strings have length at most three? Include ε.
+Count one length at a time.
+Σⁿ has |Σ|ⁿ words. Sum 1+2+4+8=15. Σ⁺ excludes ε. The language ∅ contains no words, whereas {ε} contains one.
+A complete 4-state DFA over 3 symbols needs how many transition entries?|12|7|4|64|Each state and symbol pair has exactly one output.
+What accepts ε?|A DFA whose start is final|Any DFA with a final state|A DFA with a loop|Every DFA|The empty word leaves the machine in its start state.
+A 3-state and 5-state product has at most how many states?|15|8|5|243|The Cartesian product has 3×5 pairs. Some may be unreachable.
+To accept strings containing 11, what happens after finding it?|Stay accepting on both symbols|Reset on 0|Stop accepting on 1|Reject all suffixes|A suffix cannot undo a substring already found.
+The parity machine reads 11100. Final state?|Odd|Even|Both|No state|Three ones toggle parity three times.
+What is δ’s type for a DFA?|Q × Σ → Q|Q → Σ|Σ → Q × Q|Q × Σ → P(Q) in general|A state and symbol yield one state. A set of destinations belongs to NFA notation.
+Draw transition graphs for contains 01 versus ends in 01. Compare the last row by running 010. Build the product for two parity tests.
+~
+Turn branching into memory
+Imagine a token on every possible state. An ε-edge moves without spending a symbol. Suppose S has an ε-edge to A, A loops on 0 and goes to B on 1, and B is final with no exits. Start {S,A}. On 0 reach {A}, then on 1 reach {B}. Another 1 leaves ∅. The empty set loops to itself. Write a row only for a newly reached set.
+In the lab above, active set {A,B} on 1 becomes {A,C} because A stays and B finishes. On another 1 it becomes {A}. A DFA state is a whole set of NFA states. After any prefix that set records exactly the possible endings of all paths. This invariant proves equivalence. Guessing does not give finite automata more language power.
+Design an NFA for “second symbol from the right is 1”. Trace 110.
+Guess a 1, then require exactly one more symbol.
+Start A loops on both and can also go to B on 1. B goes to final C on either bit. C has no exits. Trace {A}→{A,B}→{A,B,C}→{A,C}. The first guess expires, the second succeeds.
+Convert that NFA to a DFA. Give rows for 0 then 1.
+Keep both guesses if they are still possible.
+A→A,AB. AB→AC,ABC. AC→A,AB. ABC→AC,ABC. Accept AC and ABC. Each label abbreviates a set. These four states remember the last two bits with leading zero padding.
+An ε-edge from start to a final state guarantees what?|ε is accepted|All strings accepted|No strings accepted|Only ε accepted|The free path works for empty input. Other strings depend on other moves.
+A 4-state NFA gives at most how many subset states?|16|4|8|24|Each state is present or absent independently.
+One path accepts after all input and two fail. Verdict?|Accept|Reject|Majority vote|Undefined|NFA acceptance is existential.
+From ∅ on symbol 1, the subset machine goes where?|∅|Start|All states|Any final|No active source means no destination.
+S ε→A ε→B. Closure of S with only these moves?|{S,A,B}|{A}|{B}|{A,B}|Include zero free moves and follow all chains.
+In the lab NFA, which input reaches C at the end?|1001|011|010|1100|The last two symbols must be 01. Earlier matches can expire.
+Show simultaneous colored tokens, fading failed guesses, ε-closure and a growing subset table. Pause on 001 before revealing {A,C}.
+~
+Translate both ways
+For “contains at least two ones” use (0∪1)*1(0∪1)*1(0∪1)*. For exactly two replace every arbitrary gap by 0*. To avoid 11, group every nonfinal 1 with its required following zero. This gives (0∪10)*(ε∪1). Why complete? Scan left to right and take each zero alone or take 10 together. A lone last 1 is optional.
+Eliminate two states by hand. Start s goes by ε to A. A loops on 0 and goes on 1 to B. B loops on 1 and goes by ε to finish f. Remove A to get s→B labeled 0*1. Remove B to get 0*11*. If s already went directly to f on a, union that route with the answer. Check ε, 1, 00111 and 10 against both versions.
+Describe (ab∪b)*a. Does it accept abba?
+Split the prefix into legal blocks.
+Take any sequence of ab and b blocks, then one a. abba = ab · b · a works. The word a also works because the star permits zero blocks.
+Build an ε-NFA for a∪bc. Name every edge.
+Give each branch its own entry.
+s ε→A and s ε→B. A a→f. B b→C and C c→f. Only f accepts. Missing moves have no destinations. Neither b alone nor abc can finish at f with all input consumed.
+Which is ∅*?|{ε}|∅|Σ*|Undefined|Zero repetitions of even an impossible block produce ε.
+Which matches (ab)*?|abab|aba|abba|aabb|Repeat the entire block ab twice.
+Which describes 0∪10*?|0 or a 1 followed by zero or more zeros|Any sequence of 0 and 1|Only 0 or 10|Repeated 10 only|Star binds to the final 0, concatenation precedes union.
+If the removed state has no loop, what loop factor remains?|ε alone|∅|All strings|Exactly one symbol|The missing loop is ∅ and its star allows the zero-loop route.
+A direct d competes with a route a then any b loops then c. Result?|d∪ab*c|dab*c|(d∪a)bc|d∪abc|Parallel routes are alternatives and only the loop repeats.
+Which language is regular?|All finite languages|Only infinite languages|Only singleton languages|Every language|List a finite union of literal words. Use ∅ for an empty list.
+Animate the two eliminations s,A,B,f. Keep direct routes visible. Explain why ∅* contributes ε and translate a union back to an NFA.
+~
+Win the proof game
+The order is the proof. Assume regularity, receive an arbitrary positive p, choose a long member, let the opponent split, then choose repetitions. A single bad split proves nothing. For a* choose p=1 and repeat the first a. For even-length unary words p=2 works by repeating aa. Length 1 as a bound fails on aa because y must then have length one. Thus 2 is minimal.
+For binary copies ww choose 0ᵖ, followed by 1, then repeat the whole block. The word is 0ᵖ1 0ᵖ1. Pump the first zero run up. Exactly two ones remain and the last symbol is 1. In any square of that form each half ends in its only 1, so the two zero runs must match. They now differ. This excludes every split.
+Prove {aⁱbʲ : i>j} nonregular. Why pump down?
+Choose counts separated by exactly one.
+Take a^(p+1)b^p. Any legal y removes at least one a when i=0 repetitions are used. The first count becomes at most p. Strict inequality fails. Pumping up would preserve it.
+Prove the unary powers of two nonregular.
+Select a power strictly larger than p. Bound the next power.
+Choose length N=2ᵏ>p. Pump twice. The new length N+|y| lies strictly between N and 2N because 1≤|y|≤p. No power of two lies there.
+What forces the repeated state?|p+1 visits to p states|Repeated symbols only|A final self-loop|An infinite alphabet|Include the start visit. More visits than states force a collision.
+Which split is illegal for p=4?|x=aa and y=aaa|x=ε and y=a|x=a and y=a|x=aa and y=aa|The first two pieces together exceed four symbols.
+What does pumping down mean?|Delete y|Delete x|Repeat y twice|Reverse z|The zero power of a word is ε.
+Can a finite language satisfy the lemma?|Yes, choose p above every word length|Never|Only if it contains ε|Only with loops|No word then triggers the condition. This is vacuous truth.
+Which witness works for aⁿbⁿ for every p?|aᵖbᵖ|ab|aᵖ|aᵖb|The witness must be in the language and at least p symbols long for every p.
+For aⁱbʲcᵏ with i<j<k, choose counts p,p+1,p+2. How to break it?|Pump up once more|Delete y|Keep y unchanged|Delete z|Adding at least one a makes the first count reach or exceed the second.
+Stage a two-player game. Color x,y,z, vary every legal split for p=3, then prove the general case symbolically. Contrast one bad split with defeating every split.
+~
+Build a grammar from a pattern
+A grammar proof has two directions. Soundness shows each production preserves the desired shape. Completeness shows how to generate any target. For balanced parentheses use S → (S)S or ε. Each rule joins a matched wrapper and a balanced suffix. Conversely split any nonempty balanced word at the partner of its first opening bracket. The inside and suffix are shorter balanced words, so recursion finishes.
+E → E+E or E×E or a parses a+a×a as (a+a)×a and a+(a×a). To force multiplication first use E → E+T or T, T → T×F or F, F → (E) or a. A leftmost derivation always expands the first variable. Changing expansion order in disjoint branches alone does not prove ambiguity.
+Convert a DFA with A on 0→A, on 1→B and B on 0→A, on 1→B into a right-linear grammar. Start A, final B.
+Use one variable per state and add a stop option at finals.
+A → 0A or 1B. B → 0A or 1B or ε. A derivation follows a path, then erases its final variable. Exactly the strings ending in 1 can stop.
+Give a CFG for aⁱbʲ where i and j differ.
+Generate equal counts, then add a nonempty excess on one side.
+S → AM or MB. M → aMb or ε. A → aA or a. B → bB or b. AM adds extra a’s, MB extra b’s. To cover the full complement of aⁿbⁿ over {a,b}, also allow any word containing ba via S → CbaC and C → aC or bC or ε.
+Which rule is context-free but not right-linear?|S → aSb|S → aB|S → b|S → ε|The variable is surrounded by terminals. A right-linear variable would occur last.
+Which demonstrates ambiguity?|Two parse trees for one word|Two words|Two variables|Two rules|A grammar may have many choices and still give each word a unique tree.
+What does S → aS or ε generate?|a*|Only ε|Exactly one a|aⁿbⁿ|Any number of expansions followed by erasure works.
+S → (S)S or ε. Which is impossible?|())(|()()|(())|ε|A closing bracket exceeds available openings at the third symbol.
+Which object labels a parse tree root?|Start variable|Always ε|First terminal|Last production|Expansion begins with the designated start variable.
+S → 0S1 or 01. Shortest word?|01|ε|0|0011|The base rule supplies one pair and no rule erases S.
+Grow a parse tree beside the derivation for aaabbb. Then show both trees for a+a×a and rebuild with precedence.
+~
+Know what the stack remembers
+Write configurations (state, unread input, stack) with the top on the left. For aabb the sequence is (push,aabb,⊥) → (push,abb,X⊥) → (push,bb,XX⊥) → (pop,b,X⊥) → (pop,ε,⊥). An ε-move can enter a final state on the bottom marker. Acceptance still requires exhausted input. Permit the empty case from the initial state too.
+To recognize aⁱbʲcᵏ where i=j or j=k, guess one of two branches. Branch one compares a,b and then skips c. Branch two skips a and compares b,c. Both enforce block order. Intersection would demand both equalities, giving aⁿbⁿcⁿ, a standard non-context-free language. The regular pumping lemma by itself cannot establish that stronger result.
+Trace ab#ba and ab#ab with top on the left.
+Push until #, then compare the next symbol with the top.
+Both reach ba⊥ at #. The first reads b and pops b, then reads a and pops a. The second tries to match a against b immediately and fails.
+Simulate S → aSb or ε with a stack on ab.
+Expand the top variable without consuming input. Match a terminal by popping it.
+Stack S⊥ → aSb⊥ → Sb⊥ after reading a → b⊥ by erasing S → ⊥ after b. This branch accepts. Other expansion guesses can fail without changing the result.
+Push A then B then C. First popped?|C|A|B|All at once|The latest push is on top.
+Which word has equal counts but fails aⁿbⁿ order?|ba|ab|aabb|aaabbb|A b occurs before the a block.
+What helps recognize unmarked even palindromes?|Guess the midpoint|Always switch after one letter|Ignore order|Only count the input|One nondeterministic branch guesses the correct split and checks reverse order.
+Which pair has equal expressive power?|CFG and nondeterministic PDA|DFA and arbitrary PDA|Regular expression and arbitrary CFG|Finite set and arbitrary CFG|The generated and recognized language families both equal CFLs.
+Which closure fails for CFLs in general?|Intersection|Union|Star|Concatenation|Intersect the two adjacent-count comparison languages to require all three counts equal.
+A final state with unread symbols means what about this path so far?|It has not accepted yet|Immediate acceptance|All paths reject|The stack must be empty|Final-state acceptance also requires consuming the whole word.
+Keep input, controller and stack side by side. Trace aabb versus abab and ab#ba versus ab#ab. Show an ε-expansion without moving the input.
+~
+Read a configuration
+Write u q av for a tape containing uav, with state q scanning a. If δ(q,a)=(r,b,R), then 10 q a01 becomes 10b r 01. A left move instead gives 1 r 0b01. The state marker sits immediately before the scanned symbol. Blanks extend the available tape. The simulator uses a left boundary and treats rewind at the first cell as a separate control step.
+A machine deciding aⁿbⁿ can first verify a*b*, then mark the leftmost remaining a as X, scan to the first unmarked b and mark it Y. Reject if absent. Return left and repeat. Once no a remains, reject if any unmarked b remains, otherwise accept. The number of unmarked symbols decreases every round. This termination argument is essential.
+Design a binary incrementer. Trace 1011.
+Sweep to the right end. Carry from the last bit toward the left.
+Turn trailing ones to zeros: 1011 → 1010 → 1000. Change the first zero encountered to one, yielding 1100. If carry survives all bits, prepend 1 using a left blank or shift the word on a bounded-left tape.
+Why does the power-of-two machine terminate on every input over {0}?
+Find a positive quantity that strictly decreases between rewinds.
+Each finite scan ends at a blank. A nonhalting round halves the live count from at least two. A strictly decreasing positive integer cannot decrease forever. Empty input rejects immediately on the first blank.
+What can a TM do that a read-only one-way DFA cannot?|Rewrite and revisit tape cells|Use states|Accept ε|Read a symbol|Writable unbounded tape gives reusable memory.
+After one complete successful halving of eight zeros, how many live zeros remain?|4|8|2|0|Every second live symbol is crossed out.
+What does an infinite run on a nonmember violate?|Decider requirement|Recognizer requirement alone|Finite control|Input finiteness|A decider must halt even when the answer is NO.
+Why simulate nondeterministic branches breadth first?|Reach every finite accepting depth|Prevent all loops|Use no memory|Make all branches accept|A depth-first traversal could be trapped forever on one path.
+What changes with multiple tapes?|Efficiency may improve|More languages become decidable|Halting becomes decidable|No states needed|One tape can encode multiple tracks and head positions.
+What does the Church–Turing thesis connect?|Effective procedures and TM computability|Time and tape length equality|Regular and finite languages|Every problem and a solution|It relates an informal idea of an algorithm to a formal model.
+Show a moving head with before and after configurations. Trace 6 and 8 zeros including rewinds. End with the termination argument and a branching computation tree.
+~
+Separate NO from never
+An encoding ⟨M,w⟩ is a string describing a machine and input. A universal machine reads its transition table and simulates one step at a time. A_TM asks if it accepts. HALT asks if it ever stops, even in rejection. Both are recognizable. Waiting longer never supplies a universal timeout. The diagonal argument rules out even cleverer total predictors.
+For a mapping reduction A ≤ₘ B, compute a total transformation f with x in A exactly when f(x) is in B. To map acceptance to halting, output code for N that ignores its own input and simulates M on w. If M accepts, N halts. If M rejects, N loops. If M loops, N keeps simulating. Pair N with ε. The transformation writes code without running M. This differs from consulting a hypothetical oracle in the earlier proof.
+Why is DFA emptiness decidable but TM emptiness undecidable?
+Use graph reachability for one and a machine that ignores its input for the other.
+Search reachable DFA states for a final. The finite search always ends. For TMs construct N that accepts its input exactly if M accepts w. Then L(N) is all words or empty. A TM emptiness decider with its answer flipped would decide A_TM.
+Place regular, context-free, decidable and recognizable languages in order. Give separating examples.
+Ask what extra memory or halting promise becomes available.
+Regular ⊊ context-free ⊊ decidable ⊊ recognizable. Witnesses are aⁿbⁿ, aⁿbⁿcⁿ and A_TM respectively. The complement of A_TM lies outside recognizable languages. CFG membership is decidable, for example by a finite chart of which variables derive which substrings after normalization.
+If M rejects w, which pair of answers is correct?|HALT yes, acceptance no|Both yes|Both no|HALT no, acceptance yes|Rejection is a halting outcome.
+Both a language and its complement are recognizable. Therefore it is…|Decidable|Always regular|Unrecognizable|Finite|Alternate recognizer steps until one accepts. One side must win.
+What must a mapping reduction compute?|A total membership-preserving transformation|A solution to the source first|Only positive examples|An infinite simulation|The output instance must exist on every input and preserve both answers.
+A ≤ₘ B and B decidable. What follows?|A decidable|A finite|B regular|A undecidable|Compute the transformation then run the decider for B.
+What does the diagonal machine do on its own code?|Contradicts either prediction|Always accepts consistently|Always rejects consistently|Proves every TM loops|It flips the assumed decider’s answer for the same self-input.
+Which language is unrecognizable?|Complement of A_TM|A_TM|HALT|Every regular language|Recognizing both sides would decide acceptance, contradicting diagonalization.
+Draw the diagonal table and flip its diagonal. Distinguish rejecting from looping. Animate the wrapper reduction for all three outcomes and pause to ask which way the reduction goes.`.split("\n~\n").map(x=>x.split("\n"))
+let i=0,v,t,states,stack,mode,pos,tape,round,db={scores:{},notes:{},last:0},offline=false
+try{db=JSON.parse(localStorage.getItem('shift3'))||db;i=db.last}catch{offline=true}
+const bank=lessons.flatMap((l,n)=>[[l[7],...l[8].split('/'),l[9]],...units[n].slice(9,15).map(x=>x.split('|'))])
+const ids=bank.map((_,k)=>k),correct=k=>db.scores[k]===1,wrong=k=>db.scores[k]===-1,group=n=>ids.slice(n*7,n*7+7)
+function save(){try{localStorage.setItem('shift3',JSON.stringify(db))}catch{offline=true}if(offline)el('notice').textContent='Storage unavailable. Progress lasts for this session.'}
+function bar(){
+let total=ids.filter(correct).length
+el('nav').innerHTML='<b class=logo><span style="color:#bcf583;font-size:30px">◉→</span>State Shift</b><p>'+total+' / 70 correct · '+ids.filter(wrong).length+' to retry</p><progress max=70 value="'+total+'"></progress><small>Study tools</small>'+btn('Practice room','room()',i===10?'active':'')+btn('NotebookLM videos','videos()',i===11?'active':'')+lessons.map((l,n)=>([0,2,5,8].includes(n)?'<small>'+({0:'Foundations',2:'Finite machines',5:'Beyond finite memory',8:'Computability'})[n]+'</small>':'')+btn('<span>'+String(n+1).padStart(2,'0')+'</span>'+l[0]+'<sup>'+group(n).filter(correct).length+'/7</sup>','show('+n+')',i===n?'active':'')).join('')
+el('count').textContent=i<10?'Lesson '+(i+1)+' / 10':'Study tools'
+}
+function enter(n){i=n;el('nav').className='';bar();scrollTo(0,0);save()}
+function written(q,h,a,k){return '<section><label>Problem 0'+(k+1)+'</label><h3>'+q+'</h3><textarea placeholder="Write your reasoning here…" aria-label="Response '+(k+1)+'" oninput="db.notes[i*3+'+k+']=this.value;save()"></textarea>'+(h?'<details><summary>Hint</summary>'+h+'</details>':'')+'<details><summary>Compare your solution</summary>'+a+'</details></section>'}
+function show(n){
+db.last=n;enter(n)
+let [name,,,title,intro,a,b,,,,q,r]=lessons[n],u=units[n]
+page.innerHTML='<div class=tag style="margin-top:30px">'+u[0]+'</div><h1>'+name+'</h1><p class=lead>'+intro+'</p><div class=actions><a href="#model">Explanation</a><a href="#practice">Written practice</a><a href="#quiz">7 MCQs</a>'+btn('Video prompt ↗','videos('+n+')')+'</div><div class=lab>'+bot+'<label>Interactive lab</label><h2>'+title+'</h2><div id=demo></div></div><h2 id=model>How it works</h2><p>'+a+'</p><p>'+b+'</p><div class=worked><label>Worked examples</label><p>'+u[1]+'</p><p>'+u[2]+'</p></div>'+(n===2?'<section id=builder></section>':'')+'<h2 id=practice>Work it out</h2>'+written(q,'',r,0)+written(...u.slice(3,6),1)+written(...u.slice(6,9),2)+'<section id=quiz></section>'
+page.querySelectorAll('textarea').forEach((e,k)=>e.value=db.notes[n*3+k]||'')
+reset();if(n===2)build(0);begin(group(n),false)
+mountTutor()
+}
+const targets=[['Even number of ones',[[0,1],[1,0]],0],['Ends in 01',[[1,0],[1,2],[1,0]],2],['Contains 01',[[1,0],[1,2],[2,2]],2],['Remainder 0 modulo 3, including ε',[[0,1],[2,0],[1,2]],0]]
+let goal
+function build(n){
+goal=n;let [name,rows]=targets[n],pick=(id,x)=>'<select aria-label="'+id+'" id="'+id+'">'+rows.map((_,k)=>'<option value="'+k+'" '+(x===k?'selected':'')+'>q'+k+'</option>').join('')+'</select>'
+el('builder').innerHTML='<label>Construction challenge</label><h2>Build a DFA</h2><select aria-label="Target" onchange="build(+this.value)">'+targets.map(([a],j)=>'<option value="'+j+'" '+(j===n?'selected':'')+'>'+a+'</option>').join('')+'</select><p>Start at q0. Choose destinations and mark the accepting states. The checker compares all possible binary inputs.</p><table><tr><th>State</th><th>0</th><th>1</th><th>Final</th></tr>'+rows.map((_,k)=>'<tr><td>q'+k+'</td><td>'+pick('zero'+k,0)+'</td><td>'+pick('one'+k,0)+'</td><td><input type=checkbox id=f'+k+' aria-label="Accept q'+k+'"></td></tr>').join('')+'</table>'+btn('Check machine','compare()','dark')+' '+btn('Show solution','solveDFA()')+'<output id=witness></output>'
+el('builder').oninput=()=>el('witness').textContent=''
+}
+function solveDFA(){let [,rows,f]=targets[goal];rows.forEach(([a,b],k)=>{el('zero'+k).value=a;el('one'+k).value=b;el('f'+k).checked=k===f});compare()}
+function compare(){
+let [,rows,f]=targets[goal],todo=[[0,0,'','q0']],seen=new Set()
+for(let [x,y,w,path] of todo){
+if(seen.has(x+','+y))continue
+seen.add(x+','+y)
+if(el('f'+x).checked!==(y===f)){el('witness').textContent='Shortest counterexample: '+(w||'ε')+'. Your path '+path+' should '+(y===f?'accept':'reject')+'.';return}
+for(let b of [0,1]){let a=+el((b?'one':'zero')+x).value;todo.push([a,rows[y][b],w+b,path+' → q'+a])}
+}
+el('witness').textContent='✓ Equivalent on every word. All '+seen.size+' reachable pairs agree on acceptance.'
+}
+function videos(n=5){
+enter(11)
+page.innerHTML='<h1>Video studio</h1><p>Start with <b>subset construction, state elimination, pumping and diagonalization</b>. These are easier to follow when you can see what changes and what stays fixed.</p><div class=actions>'+lessons.map((l,j)=>btn(l[0],'videos('+j+')',n===j?'dark':'')).join('')+'</div><section><h2>'+lessons[n][0]+'</h2><p>Use the first block as pasted source text in a NotebookLM notebook. Use the second as the custom instruction for a Video Overview. Generate one topic at a time. Check the result against the worked example before studying from it.</p>'+['Source notes','Video prompt'].map((a,k)=>'<h3>'+a+'</h3><textarea readonly rows=7 aria-label="'+a+'" id=copy'+k+'></textarea>'+btn('Copy '+a.toLowerCase(),'copyBlock('+k+')')+'<output id=status'+k+'></output>').join('')+'<p>'+btn('Study this lesson','show('+n+')','dark')+'</p></section>'
+let l=lessons[n],u=units[n]
+el('copy0').value=[l[0],l[3],l[4],l[5],l[6],u[1],u[2],...u.slice(3,9),l[10],l[11],...bank.slice(n*7,n*7+7).map(x=>x[0]+' '+x[1]+'. '+x.at(-1))].join('\n\n')
+el('copy1').value='Create a beginner-friendly English video lesson on '+l[0]+'. Target 6–9 minutes. Use the supplied notes as your factual source. Start with a puzzle before naming the definition. Define each symbol aloud and show it beside its plain-English meaning. '+u[15]+' Keep labels stable between frames. Show each intermediate step and explain why it is legal. Include one tempting wrong solution and the smallest counterexample you can verify. Pause before the reveal. End by asking “'+u[3]+'” then give the hint “'+u[4]+'” before showing the worked solution. Finish with a three-point recall checklist. Avoid unrelated history, invented claims and generic study advice.'
+}
+async function copyBlock(k){let box=el('copy'+k);box.select();try{await navigator.clipboard.writeText(box.value);el('status'+k).textContent='Copied'}catch{el('status'+k).textContent='Text selected. Press Ctrl+C or use Copy.'}}
+function shuffle(a){a=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+let batch,cursor,miss,locked
+function room(){
+enter(10)
+page.innerHTML='<h1>Practice room</h1><p>Mix topics, revisit mistakes or work through every question. Your latest answer determines whether a question stays in the retry list.</p><div class=actions>'+btn('Mixed 15','begin(shuffle(ids).slice(0,15))','dark')+btn('Retry missed ('+ids.filter(wrong).length+')','begin(shuffle(ids.filter(wrong)))')+btn('Unanswered','begin(shuffle(ids.filter(k=>!db.scores[k])))')+btn('All 70','begin(shuffle(ids))')+'</div><p>Choose a topic for a focused quiz.</p><div class=actions>'+lessons.map((l,n)=>btn(l[0],'begin(shuffle(group('+n+')))')).join('')+'</div><section id=quiz></section>'
+}
+function begin(list,jump=true){batch=list;cursor=0;miss=[];ask();if(jump)el('quiz').scrollIntoView()}
+function ask(){
+locked=false
+let k=batch[cursor],quiz=el('quiz')
+if(!batch.length){quiz.innerHTML='<p>No questions in this selection. Try a mixed set.</p>';return}
+if(k===undefined){quiz.innerHTML='<h2>'+ (cursor-miss.length)+' / '+cursor+' correct</h2><div class=actions>'+(miss.length?btn('Retry mistakes','begin(shuffle(miss))','dark'):'')+btn('Repeat set','begin(shuffle(batch))')+(i<9?btn('Next lesson →','show('+(i+1)+')','green'):'')+btn('Practice room','room()')+'</div>';return}
+let x=bank[k]
+quiz.innerHTML='<label>MCQ '+(cursor+1)+' / '+batch.length+' · '+lessons[Math.floor(k/7)][0]+'</label><h2>'+x[0]+'</h2>'+shuffle(x.slice(1,-1).map((_,j)=>j)).map(j=>btn(x[j+1],'grade('+j+',this)','choice c'+j)).join('')+'<output aria-live=polite id=result></output>'
+}
+function grade(j,b){
+if(locked)return;locked=true
+let k=batch[cursor],x=bank[k]
+db.scores[k]=j?-1:1;if(j)miss.push(k);save();bar()
+el('quiz').querySelectorAll('.choice').forEach(x=>x.disabled=true)
+if(j)b.style.background='#ffd7c7'
+el('quiz').querySelector('.c0').style.background='#c0f487'
+el('result').innerHTML=(j?'Correct answer · '+x[1]+'. ':'✓ Correct. ')+x.at(-1)+'<p>'+btn(cursor+1===batch.length?'See results':'Continue →','cursor++;ask();el(\'quiz\').scrollIntoView()','dark')+'</p>'
+if(live)el('result').insertAdjacentHTML('beforeend',btn('Explain my choice with AI','explainChoice('+k+','+j+')'))
+}
+function reset(){
+v=[[],[false,false],'101','001','0101',[4,0,2,1],0,'aabb','0000',''][i];round=0;start()}
+function start(){
+t=0;states=['A'];stack=0;mode='';pos=0;tape=[...vString(),'□'];draw()}
+function vString(){return typeof v==='string'?v:''}
+function step(){
+let c=v[t]
+if(i===2)stack^=+c
+if(i===3)states=['A',...(c==='0'?['B']:states.includes('B')?['C']:[])]
+if(i===7){if(c==='a'&&!mode)stack++;else if(c==='b'&&stack){stack--;mode='Pop'}else mode='Reject'}
+if(i===8){
+let x=tape[pos]
+if(mode==='Rewind'){if(pos===0)mode='';else pos--}
+else if(x==='□')mode=mode==='One'?'Accept':mode==='Even'?'Rewind':'Reject'
+else{if(x==='0'){if(!mode)mode='One';else if(mode==='Even')mode='Odd';else{mode='Even';tape[pos]='×'}}pos++}
+}
+t++;draw()}
+function graph(){
+let d=i===2,labels=d?['Even','Odd']:['A','B','C'],x=d?[85,255]:[45,170,295]
+let line=(path,txt,a,b)=>'<path d="'+path+'" stroke="#344a34" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="'+a+'" y="'+b+'">'+txt+'</text>'
+return '<svg viewBox="0 0 340 148" style="max-width:520px;display:block;margin:14px auto;font:bold 14px Consolas" text-anchor="middle" role="img" aria-label="Active states highlighted in green"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#344a34"/></marker></defs>'+line('M0 86H'+(x[0]-31),'',0,0)+labels.map((l,k)=>{
+let active=d?stack===k:states.includes(l)
+return '<circle cx="'+x[k]+'" cy="86" r="30" fill="'+(active?'#b4ef71':'#faf9f3')+'" stroke="#223525" stroke-width="'+(active?3:1.5)+'"/>'+(k===(d?0:2)?'<circle cx="'+x[k]+'" cy="86" r="25" fill="none" stroke="#223525"/>':'')+'<text x="'+x[k]+'" y="91">'+l+'</text>'+((d||!k)?line('M'+(x[k]-15)+' 60c-30 -48 60 -48 30 0',d?'0':'0,1',x[k],18):'')
+}).join('')+(d?line('M112 71Q170 27 228 71','1',170,42)+line('M228 101Q170 145 112 101','1',170,141):line('M76 86H138','0',107,78)+line('M201 86H263','1',232,78))+'</svg><small>Green = active · double ring = accepting</small>'
+}
+function draw(){
+let s='',msg='',screen=x=>'<div class=screen>'+x+'</div>',tile=(x,on,f)=>btn(x,f,'tile '+(on?'green':'')),act=x=>'<div class=actions>'+x+'</div>'
+if(!i){
+let total=v.reduce((a,b)=>a+b,0)
+s=screen([2,3,5,7,9].map(x=>tile(x,v.includes(x),'toggle('+x+')')).join(''))+act('<b>Sum &nbsp; '+total+' / 12</b>'+btn('Reset','reset()'))
+msg=total===12?'✓ YES! '+v.join(' + ')+' = 12. Can you find another subset?':total>12?'Over by '+(total-12)+'. Tap a tile to remove it.':'You need '+(12-total)+' more.'
+}
+if(i===1){s=screen(v.map((x,n)=>btn(['Study','Pass'][n]+' · '+(x?'True':'False'),'v['+n+']=!v['+n+'];draw()',x?'green':'')).join(' ⇒ '));msg=v[0]&&!v[1]?'False · You studied and failed.':'True · No broken promise.'}
+if([2,3,4,7,8].includes(i)){
+let end=t===v.length||mode==='Reject'
+if(i===8)end=['Accept','Reject'].includes(mode)
+if(i===4)s='<select aria-label="Expression" onchange="round=+this.value;draw()">'+['(0 ∪ 1)*01','0*10*','(01)*'].map((x,j)=>'<option '+(round===j?'selected':'')+'>'+x+'</option>').join('')+'</select> '
+s+='<input aria-label="Input word" maxlength=16 value="'+v+'" id=word oninput="loadWord(this)" placeholder="ε"> '+(i===4?btn('Check','checkPattern()','dark'):btn('Step →','step()','dark').replace('<button',end?'<button disabled':'<button')+' '+btn('Restart','start()'))
+if(i===2||i===3||i===7){
+if(i!==7)s+=graph()
+s+=screen((v.slice(0,t)||'ε')+' │ '+v.slice(t)+' &nbsp; → &nbsp; '+(i===2?(stack?'Odd':'Even'):i===3?'{'+states.join(', ')+'}':'⊥'+'X'.repeat(stack)))
+msg=end?((i===2?!stack:i===3?states.includes('C'):!stack&&mode!=='Reject')?'✓ Accept':'✕ Reject'):'Read '+t+' of '+v.length+' · '+(i===2?'1 flips, 0 stays':i===3?'A loops · A →⁰ B →¹ C':mode||'Push')
+}
+if(i===8){s+=screen(tape.map((x,n)=>n===pos?'<mark>'+x+'</mark>':x).join(' '));msg='Step '+t+' · '+(mode||'Scan')+' · '+tape.filter(x=>x==='0').length+' live zeros'}
+}
+if(i===5){
+let [p,x,y,k]=v,a='a'.repeat(p),b='b'.repeat(p)
+s=['p','|x|','|y|','i'].map((l,n)=>'<label>'+l+' <select onchange="pump('+n+',+this.value)">'+Array.from({length:[7,p,p-x,4][n]},(_,j)=>j+([0,2].includes(n)?1:0)).map(j=>'<option '+(v[n]===j?'selected':'')+'>'+j+'</option>').join('')+'</select></label> ').join('')+screen(a.slice(0,x)+'<mark>'+a.slice(x,x+y)+'</mark>'+a.slice(x+y)+b+' → '+'a'.repeat(p+y*(k-1))+b)
+msg=k===1?'Still equal. Set i to 0 or 2.':'✓ Outside L · '+(p+y*(k-1))+' a’s and '+p+' b’s.'
+}
+if(i===6){s=screen('a'.repeat(v)+(mode?'':'S')+'b'.repeat(v)||'ε')+act((mode?'':(v<10?btn('S → aSb','v++;draw()','dark'):'')+btn('S → ε','mode=1;draw()'))+btn('Reset','reset()'));msg=mode?(v===3?'✓ Target reached!':'Valid word. Try three expansions.'):'Expansions · '+v}
+if(i===9){s=screen('H(D, D) = ?')+act(btn('Accept','v=1;draw()')+btn('Reject','v=2;draw()'));msg=v?'D will '+(v===1?'reject':'accept')+'. H was wrong.':'What does H predict?'}
+demo.innerHTML=s+'<output aria-live=polite id=msg>'+msg+'</output>'}
+function toggle(x){v=v.includes(x)?v.filter(a=>a!==x):v.concat(x);draw()}
+function pump(n,x){v[n]=x;if(n===0){v[1]=0;v[2]=1}v[2]=Math.min(v[2],v[0]-v[1]);draw()}
+function loadWord(e){let raw=e.value,caret=e.selectionStart;v=raw.replace(i===7?/[^ab]/g:i===8?/[^0]/g:/[^01]/g,'');start();el('word').focus();el('word').setSelectionRange(caret,caret);if(raw!==v)el('msg').textContent='Allowed symbols · '+(i===7?'a,b':i===8?'0':'0,1')}
+function checkPattern(){el('msg').textContent=([/01$/,/^0*10*$/,/^(01)*$/][round].test(v)?'✓ Match':'✕ No match')+' · '+['Must end in 01','Exactly one 1','Only complete 01 pairs, including zero pairs'][round]}
+const live=['http://127.0.0.1:8765','http://localhost:8765'].includes(location.origin)
+let historyAI=[],lastQuiz=''
+function mountTutor(){
+historyAI=[];lastQuiz=''
+let panel=document.createElement('details')
+panel.style.cssText='padding:18px;background:#e8efdf;border-radius:14px;margin-top:20px'
+panel.innerHTML='<summary>✦ Personal tutor · '+(live?'Nemotron 3.5 Lightning':'How to start')+'</summary>'+(live?
+'<p>AI requests send lesson context and your question with recent chat, or the selected exercise and response, to NVIDIA. Verify AI answers before relying on them.</p><div id=chat aria-live=polite></div><textarea id=query maxlength=2500 placeholder="Ask about this lesson…" aria-label="Tutor question"></textarea><div class=actions>'+btn('Ask tutor','helpMe(0)','dark')+btn('Explain differently','helpMe(1)')+btn('Clear chat','historyAI=[];el(\'chat\').replaceChildren()')+'</div><hr><h3>Fresh challenge</h3><div class=actions><select id=level aria-label="Difficulty"><option>Beginner</option><option>Exam level</option><option>Advanced</option></select>'+btn('Generate MCQ','helpMe(2)','green')+'</div><div id=fresh aria-live=polite></div>':
+'<p>Run <b>npm run dev</b> in the course folder and open <a href="http://127.0.0.1:8765">State Shift</a>. Progress is separate for the server and offline file.</p>')
+page.querySelector('.lab').before(panel)
+if(!live)return
+page.querySelectorAll('section textarea').forEach((field,k)=>field.insertAdjacentHTML('afterend','<div>'+btn('AI hint','critique('+k+',false)')+' '+btn('Check my reasoning','critique('+k+',true)')+'<div id=advice'+k+' aria-live=polite></div></div>'))
+}
+function line(parent,text){
+let p=document.createElement('p')
+p.style.whiteSpace='pre-wrap';p.textContent=text;parent.append(p)
+return p
+}
+async function consult(n,mode,extra,box){
+let l=lessons[n],status=line(box,'Thinking…')
+let buttons=[...box.parentElement.querySelectorAll('button:not(:disabled)')]
+buttons.forEach(b=>b.disabled=true)
+try{
+let r=await fetch('/tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,topic:l[0],lesson:[...l.slice(4,7),...units[n].slice(1,3)],...extra}),signal:AbortSignal.timeout(85000)})
+let data=await r.json()
+if(!r.ok){status.textContent=data.error||'Tutor unavailable.';return}
+status.remove()
+if(data.text)line(box,data.text)
+return data
+}catch{status.textContent='Tutor unavailable. Check the terminal and try again.'}
+finally{buttons.forEach(b=>b.disabled=false)}
+}
+async function helpMe(kind){
+let q=el('query'),box=el('chat')
+if(kind===2){
+let area=el('fresh');area.replaceChildren()
+let item=await consult(i,'quiz',{difficulty:el('level').value,avoid:lastQuiz},area)
+if(!area.isConnected)return
+if(!item){
+let fallback=document.createElement('button')
+fallback.textContent='Try a built-in question instead'
+fallback.onclick=()=>{
+let k=shuffle(group(i)).sort((a,b)=>Number(correct(a))-Number(correct(b)))[0]
+let x=bank[k],options=shuffle(x.slice(1,-1))
+fallback.remove()
+line(area,'Course practice · from the built-in question bank')
+renderChallenge(area,{question:x[0],options,correct:options.indexOf(x[1]),explanation:x.at(-1)})
+}
+area.append(fallback)
+return
+}
+renderChallenge(area,item)
+return
+}
+let question=q.value.trim()||(kind?'Explain this lesson differently.':'')
+if(!question){q.focus();return}
+line(box,'You · '+question)
+let a=await consult(i,kind?'explain':'ask',{question,history:historyAI.slice(-2)},box)
+if(a&&box.isConnected){historyAI.push([question,a.text.slice(0,2200)]);if(q.value.trim()===question)q.value=''}
+}
+function renderChallenge(area,item){
+lastQuiz=item.question;line(area,item.question)
+item.options.forEach((s,j)=>{
+let b=document.createElement('button');b.className='choice';b.textContent=s;area.append(b)
+b.onclick=()=>{
+area.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===item.correct)x.style.background='#c0f487'})
+if(j!==item.correct)b.style.background='#ffd7c7'
+line(area,(j===item.correct?'Correct. ':'Answer: '+item.options[item.correct]+'. ')+item.explanation)
+}
+})
+}
+function critique(k,check){
+let box=el('advice'+k),u=units[i],l=lessons[i],response=(db.notes[i*3+k]||'').trim()
+box.replaceChildren()
+if(check&&!response)return line(box,'Write your reasoning first.')
+let [problem,reference]=k?[u[k*3],u[k*3+2]]:l.slice(10)
+consult(i,check?'feedback':'hint',{problem,reference,response},box)
+}
+function explainChoice(k,j){
+let x=bank[k]
+consult(Math.floor(k/7),'feedback',{problem:x[0],response:x[j+1],reference:[x[1],x.at(-1)]},el('result'))
+}
+show(i)
+</script></html>
