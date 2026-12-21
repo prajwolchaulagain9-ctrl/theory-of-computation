@@ -54,7 +54,54 @@ def test_next_dev():
             errors=[]
             page.on('pageerror',lambda e: errors.append(str(e)))
             page.goto(url,timeout=120000)
-            page.wait_for_selector('#demo')
+            page.wait_for_selector('.chapter')
+            assert page.locator('.sheet img').count()==0
+            page.click('#coachBubble')
+            page.fill('#coachInput','Should I eat pizza?')
+            page.click('#coachSend')
+            page.wait_for_selector('#coachLog .reply-body',timeout=60000)
+            assert 'Theory of Computation' in page.inner_text('#coachLog')
+            page.click('#coachClose')
+            page.click('#courseNav')
+            page.wait_for_selector('.chapter')
+            assert page.locator('.chapter').count()==7
+            page.fill('.searchbox','Busy Beaver')
+            assert page.locator('#matches button').count()>0
+            page.fill('.searchbox','')
+            page.get_by_text('Functions & graphs',exact=True).click()
+            page.wait_for_selector('#board')
+            assert page.locator('#board g').count()==20
+            page.locator('#board g').first.click()
+            assert '1 / 20' in page.inner_text('#board')
+            page.fill('#work','Testing graph')
+            page.reload()
+            page.wait_for_selector('#work')
+            assert page.input_value('#work')=='Testing graph'
+            page.evaluate("openActivity('B4-2')")
+            assert not page.locator('.sheet img').count()
+            page.get_by_text('Original solution notes').click()
+            page.wait_for_function("document.querySelector('.sheet img')?.naturalWidth>0")
+            assert 'S4-4.webp' in page.locator('.sheet img').get_attribute('src')
+            page.set_viewport_size(dict(width=375,height=800))
+            assert page.evaluate("""() => {
+              if(bank.some(q=>q.length>6||q.length<5))throw Error('bank')
+              for(const a of activities){
+                openActivity(a.id)
+                if(document.querySelector('.sheet img')||!a.answer||!a.task||document.documentElement.scrollWidth>375) throw Error(a.id)
+                if(!a.lab)continue
+                if(document.querySelectorAll('.labCheck button').length!==3) throw Error(a.id)
+                document.querySelector('.labCheck button').click()
+                if(!document.querySelector('.labCheck output').textContent) throw Error(a.id)
+              }
+              return activities.length
+            }""")==62
+            page.set_viewport_size(dict(width=375,height=800))
+            page.click('#coachBubble')
+            assert page.locator('#coachWindow').evaluate('node=>node.getBoundingClientRect().right<=innerWidth')
+            page.keyboard.press('Escape')
+            assert page.locator('#coachWindow').is_hidden()
+            page.set_viewport_size(dict(width=1280,height=800))
+            page.evaluate("show(0)")
             page.get_by_text('Personal tutor',exact=False).first.click()
             page.route('**/tutor',lambda route: route.fulfill(
                 status=403,json={'error':'NVIDIA denied access.'}))
@@ -74,3 +121,4 @@ def test_next_dev():
     finally:
         if proc.poll() is None:
             subprocess.run(['taskkill','/T','/F','/PID',str(proc.pid)],check=True)
+            proc.wait(timeout=10)

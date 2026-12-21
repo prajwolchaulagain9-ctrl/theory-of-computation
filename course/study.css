@@ -1,0 +1,66 @@
+.coachShell{position:fixed;right:24px;bottom:22px;z-index:50}
+#coachBubble{background:#193428;color:#c9ff88;padding:14px 20px;box-shadow:0 6px 24px #16371535;border:1px solid #477150;border-radius:32px}
+#coachBubble:not([hidden]){display:flex;align-items:center;gap:9px}
+#coachWindow{background:#fafbf5;width:min(405px,94vw);height:min(670px,90dvh);border-radius:22px;box-shadow:0 12px 64px #0e28183b;border:1px solid #a5b6a5;overflow:hidden}
+#coachWindow:not([hidden]){display:flex;flex-direction:column}
+.coachTop{display:flex;align-items:center;gap:10px;padding:16px 18px;background:#1c342a;color:white}
+.coachTop>div{margin-right:auto;min-width:0}
+#coachTitle{font-size:13px;color:#c5fa97;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coachTop button{color:white;background:none;border:0;padding:6px;font-size:14px}
+#coachClose{font-size:25px}
+#coachLog{padding:0 15px;flex:1;overflow:auto;position:relative;overscroll-behavior:contain;font-size:16px}
+#coachLog .reply{font-size:16px;padding:14px}
+#coachLog .learner{background:#e0f4c7;padding:10px 15px;border-radius:16px 16px 3px 16px;max-width:85%;margin:14px 0 10px auto;width:fit-content;white-space:pre-wrap}
+#coachForm{padding:12px;background:#fff;border-top:1px solid #d3dccb}
+#coachForm .actions{gap:5px}
+#coachForm .actions button{font-size:13px;padding:7px 9px}
+.compose{display:flex;align-items:center;gap:6px;margin:10px 0}
+#coachInput{min-height:55px;max-height:140px;resize:none;font-size:16px;padding:8px 12px}
+#coachSend{background:#214634;color:white;font-size:22px}
+.privacy{font-size:12px;color:#546255}
+main{padding-bottom:125px}
+.crumb{margin:20px 0;gap:8px}.crumb button{font-size:14px;padding:7px 12px}
+.kicker{color:#44653b;font:bold 13px Consolas;letter-spacing:1px;text-transform:uppercase;margin-top:26px}
+.chapter{border:1px solid #cbd6c5;border-radius:15px;margin:14px 0;padding:17px 20px;background:#fffefa}
+.chapter summary{margin:0;color:#1b3729;font-size:19px}
+.chapter summary span{color:#51784b;margin-right:12px;font:16px Consolas}
+.chapter summary small{float:right;margin-top:4px}
+.chapter label{display:block;margin:22px 0 9px;color:#57784b}
+.topicRow{display:block;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid #dae1d5;border-radius:0;font-weight:500;padding:11px 4px}
+.topicRow:hover{background:#eff6e7;box-shadow:none}
+.topicRow sup{color:#456d3c}
+.searchbox{width:100%;padding:15px;margin-bottom:14px;cursor:text}
+.readtitle{font-size:clamp(32px,4vw,48px)}
+.studyNote{border-left:3px solid #739653;padding:12px 18px;background:#ecf3e3;margin:18px 0}
+.readerbar{margin:18px 0 12px}
+.readerbar button,.readerbar select{padding:9px;font-size:14px}
+.sheet{overflow:auto;border:1px solid #c4cec0;border-radius:12px;background:white}
+.sheet img{width:100%;display:block}
+.sheet.zoomed img{width:max(1150px,145%)}
+#work{margin:10px 0}
+.answerGuide{margin:12px 0}
+#resume,.simulatorLinks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:20px 0}
+#resume small,.resourceLabel,.simulatorLinks small{color:#4a6548}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 32px}
+.paths label,.resourceLabel{display:block;margin:24px 0 10px}
+.activity{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:none;border:none;border-top:1px solid #dbe3d4;width:100%;padding:12px 4px;border-radius:0;text-align:left}
+.activity:hover{background:#eff7e4;box-shadow:none}
+.ordinal,.activity span:last-child{font:14px Consolas,monospace;color:#477142}
+.simulatorLinks{justify-content:flex-start}
+.simulatorLinks button,.optional button{font-size:14px;padding:8px 11px}
+.workbook{max-width:76ch;line-height:1.7}
+.workbook .worked{margin:22px 0;border-radius:0 12px 12px 0}
+.workbook .answerGuide,.optional{border-top:1px solid #cbd6c5;padding:14px 0;margin:0}
+.workbook .actions{margin-bottom:18px}
+.workbook summary{margin:0}
+.matrix{overflow:auto;margin:14px 0 26px}
+.matrix table{width:100%;border-collapse:collapse;text-align:center;font-family:Consolas,monospace;background:white;margin:0}
+.matrix th{background:#20392a;color:#e0ffc3}
+.matrix td{border-bottom:1px solid #d3dfcb}
+.matrix tr:nth-child(odd){background:#edf3e6}
+.optional textarea{margin:12px 0}
+.extensions{margin-bottom:35px}
+.unitNav{border-left:1px solid #527057;margin:6px 0 8px 12px;padding-left:6px}
+.unitNav button{font-size:14px;padding:7px 6px}
+.chapter{scroll-margin:14px}
+@media(max-width:620px){.coachShell{bottom:12px;right:3vw}.chapter{padding:14px}.chapter summary small{display:block;float:none;margin-left:24px}#coachBubble{font-size:14px;padding:10px 14px}#coachWindow{height:94dvh}.readerbar{gap:6px}}

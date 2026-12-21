@@ -72,7 +72,7 @@ There exists an input for which every path fails to accept. First ∀ becomes �
 A={1,2}, B={2,3}. Find B∖A.|{3}|{1}|{2}|{1,3}|Start in B and remove entries also found in A.
 Which is equivalent to P ⇒ Q?|¬Q ⇒ ¬P|Q ⇒ P|¬P ⇒ ¬Q|P ∧ Q|Both the original and contrapositive fail only for P true and Q false.
 How many functions map three inputs into two outputs?|8|6|9|5|Each input independently picks one of two targets, giving 2³.
-What is |P(∅)| for power set P?|1|0|2|Undefined|The empty set has one subset, itself.
+How many elements are in the power set P(∅)?|1|0|2|Undefined|The empty set has one subset, itself.
 Which formula negates P ∧ Q?|¬P ∨ ¬Q|¬P ∧ ¬Q|P ∨ Q|P ⇒ Q|At least one false operand defeats AND.
 Which map is a bijection from {1,2} to {a,b}?|1→b and 2→a|Both map to a|Only 1 maps to a|1 maps to both|Every input has one output and each output has one preimage.
 Animate truth tables, set regions and mapping arrows. Contrast quantifier orders using integers.
@@ -221,8 +221,9 @@ function bar(){
 let total=ids.filter(correct).length
 el('nav').innerHTML='<b class=logo><span style="color:#bcf583;font-size:30px">◉→</span>State Shift</b><p>'+total+' / 70 correct · '+ids.filter(wrong).length+' to retry</p><progress max=70 value="'+total+'"></progress><small>Study tools</small>'+btn('Practice room','room()',i===10?'active':'')+btn('NotebookLM videos','videos()',i===11?'active':'')+lessons.map((l,n)=>([0,2,5,8].includes(n)?'<small>'+({0:'Foundations',2:'Finite machines',5:'Beyond finite memory',8:'Computability'})[n]+'</small>':'')+btn('<span>'+String(n+1).padStart(2,'0')+'</span>'+l[0]+'<sup>'+group(n).filter(correct).length+'/7</sup>','show('+n+')',i===n?'active':'')).join('')
 el('count').textContent=i<10?'Lesson '+(i+1)+' / 10':'Study tools'
+window.refreshCourse?.()
 }
-function enter(n){i=n;el('nav').className='';bar();scrollTo(0,0);save()}
+function enter(n){i=n;window.closeReading?.();el('nav').className='';bar();scrollTo(0,0);save()}
 function written(q,h,a,k){return '<section><label>Problem 0'+(k+1)+'</label><h3>'+q+'</h3><textarea placeholder="Write your reasoning here…" aria-label="Response '+(k+1)+'" oninput="db.notes[i*3+'+k+']=this.value;save()"></textarea>'+(h?'<details><summary>Hint</summary>'+h+'</details>':'')+'<details><summary>Compare your solution</summary>'+a+'</details></section>'}
 function show(n){
 db.last=n;enter(n)
@@ -231,6 +232,7 @@ page.innerHTML='<div class=tag style="margin-top:30px">'+u[0]+'</div><h1>'+name+
 page.querySelectorAll('textarea').forEach((e,k)=>e.value=db.notes[n*3+k]||'')
 reset();if(n===2)build(0);begin(group(n),false)
 mountTutor()
+window.lessonCourse?.(n)
 }
 const targets=[['Even number of ones',[[0,1],[1,0]],0],['Ends in 01',[[1,0],[1,2],[1,0]],2],['Contains 01',[[1,0],[1,2],[2,2]],2],['Remainder 0 modulo 3, including ε',[[0,1],[2,0],[1,2]],0]]
 let goal
