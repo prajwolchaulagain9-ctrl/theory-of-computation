@@ -3,6 +3,32 @@
 *{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#202820;font:17px/1.55 'Segoe UI',sans-serif}aside{position:fixed;width:274px;inset:0 auto 0 0;padding:32px 22px;background:#19231f;color:white;overflow:auto}main{margin-left:274px;padding:36px 6vw 80px;max-width:1270px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d6d9cd;padding-bottom:20px}b.logo{font:bold 26px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:12px}small,label,header,.tag{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}aside small{display:block;color:#bfed80;margin:28px 8px 10px}button,input,select{font:600 16px 'Segoe UI',sans-serif;color:inherit;background:white;padding:11px 17px;border:1px solid #adb5a8;border-radius:9px;cursor:pointer}button:hover{box-shadow:0 0 0 2px #769856}aside button{width:100%;text-align:left;background:none;border:none;color:#ced5cf;font-size:15px;padding:11px 8px}aside span{font:13px Consolas;margin-right:12px}.active,.green{background:#c0f487;color:#17251a}progress{width:100%;height:10px;accent-color:#b7ef83}h1{font:bold clamp(38px,4.7vw,68px)/1.04 Arial;letter-spacing:-.055em;margin:14px 0}h2{letter-spacing:-1px;font-size:26px;margin:0 0 10px}p{max-width:76ch;margin:12px 0 22px}.lead{font-size:20px;color:#505950}.lab{position:relative;background:radial-gradient(#c1cfb5 .85px,transparent 1px) 0 0/15px 15px,#eaf3de;border:1px solid #aec19e;border-radius:20px;padding:26px 30px;margin:26px 0 32px}.tag{color:#426139}.screen{font:bold clamp(19px,2.4vw,33px)/1.5 Consolas,monospace;overflow-wrap:anywhere;margin:22px 0}.tile{font:bold 26px Consolas;width:60px;height:60px;border:2px solid;box-shadow:0 4px #233126;margin:4px}.dark{background:#202c25;color:white;border-color:#202c25}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input{width:155px}section,details{border-top:1px solid #ced2c8;padding:20px 0}summary{cursor:pointer;font-weight:bold}a{color:#385c34;text-underline-offset:4px}footer{margin-top:30px}output{display:block;margin-top:16px;font-weight:600}.bot{width:88px;height:68px;position:absolute;right:25px;top:18px}.lab h2{padding-right:86px;margin-top:8px}#menu{display:none}aside p{font-size:14px;margin:26px 6px 0}button:disabled{opacity:.5;cursor:default}
 @media(max-width:820px){aside{display:none;width:100%;position:relative}aside.open{display:block}main{margin:0;padding:22px 5vw}#menu{display:block}.lab{padding:20px}.bot{width:64px;right:14px}.tile{width:44px;height:48px;padding:5px}header{font-size:10px}}
 sup{float:right;font:12px Consolas;margin-top:4px}aside{padding:20px 15px}aside small{margin:16px 8px 4px}aside button{padding:9px 8px}aside p{margin:14px 6px 0}.worked{background:#f0efe6;padding:24px;border-left:4px solid #59784a;margin-bottom:32px}.worked p:last-child{margin:0}textarea{width:100%;min-height:100px;font:inherit;padding:14px;border:1px solid #a9b3a4;border-radius:10px;resize:vertical}h3{margin:6px 0 15px}details{padding:10px 0;border:0}summary{color:#375830;margin-bottom:5px}.choice{display:block;margin:9px 0;text-align:left;width:100%}.choice:disabled{opacity:1}section{margin-top:22px}td,th{padding:7px}input[type=checkbox]{width:23px;height:23px;accent-color:#326030}select{max-width:100%}table{margin-bottom:16px}body{overflow-wrap:anywhere}#quiz{scroll-margin:20px}.actions a{font-size:15px}#notice{color:#883722}mark{background:#ffcd79}
+.tutor-actions{margin:6px 0 16px}
+.tutor-actions button{font-size:15px;padding:10px 15px}
+.reply{background:#fffefa;border:1px solid #bdcebb;border-radius:16px;margin:16px 0;padding:20px 24px;box-shadow:0 3px 0 #203f2510;font:400 17px/1.65 "Segoe UI",sans-serif;color:#23372e;overflow-wrap:anywhere}
+.reply-head{display:flex;align-items:center;gap:11px;font-weight:700;color:#21482f}
+.reply-icon{display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:11px;background:#20392a;color:#c0f487;font-size:20px}
+.reply button{font-size:14px;padding:6px 11px;border:1px solid #d2dfcf;color:#365740;background:transparent}
+.reply-head button{margin-left:auto}
+.reply-body{border-top:1px solid #e1e8da;padding-top:14px;margin-top:15px}
+.reply-body p,.reply-body ul,.reply-body ol{margin:0 0 12px;max-width:70ch;white-space:pre-line}
+.reply-body>:last-child{margin-bottom:0}
+.reply-body :is(ol,ul){padding-left:26px}
+.reply-body li{padding-left:5px;margin:6px 0}
+.reply-body li::marker{font-weight:700;color:#477233}
+.reply-body strong,.reply-body h4{color:#1b4a30;font-weight:700}
+.reply-body h4{margin:14px 0 4px}
+.reply-body code{font: .94em Consolas,monospace;background:#edf2e7;padding:2px 5px;border-radius:5px}
+.reply-body .next-step{border-left:3px solid #77a646;padding:11px 15px;background:#eff7e6;border-radius:0 9px 9px 0}
+.reply.pending{background:#f4f8ed;font-size:15px;padding:14px 18px}
+.pending .reply-icon{animation:think 1.3s ease-in-out infinite alternate}
+@keyframes think{to{opacity:.55;transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.pending .reply-icon{animation:none}}
+.reply.issue{background:#fff6ec;border-color:#eac6a4}
+.issue .reply-head{color:#803e1e}
+.issue .reply-icon{background:#f5debe;color:#753410}
+#chat .learner{width:fit-content;max-width:88%;margin:16px 0 12px auto;background:#243e30;color:white;padding:12px 18px;border-radius:16px 16px 3px 16px}
+@media(max-width:520px){.reply{padding:15px;font-size:16px}.reply-head{gap:8px}.reply button{padding:6px 9px}.tutor-actions{gap:6px}.tutor-actions button{padding:10px}}
 </style>
 <aside id=nav></aside><main><header><button id=menu onclick="nav.classList.toggle('open');scrollTo(0,0)">☰ Lessons</button>Theory of Computation <span id=count></span></header><div id=notice></div><article id=page></article></main>
 <script>
@@ -325,25 +351,87 @@ panel.innerHTML='<summary>✦ Personal tutor · '+(live?'Nemotron 3.5 Lightning'
 '<p>Run <b>npm run dev</b> in the course folder and open <a href="http://127.0.0.1:8765">State Shift</a>. Progress is separate for the server and offline file.</p>')
 page.querySelector('.lab').before(panel)
 if(!live)return
-page.querySelectorAll('section textarea').forEach((field,k)=>field.insertAdjacentHTML('afterend','<div>'+btn('AI hint','critique('+k+',false)')+' '+btn('Check my reasoning','critique('+k+',true)')+'<div id=advice'+k+' aria-live=polite></div></div>'))
+page.querySelectorAll('section textarea').forEach((field,k)=>field.insertAdjacentHTML('afterend','<div><div class="actions tutor-actions">'+btn('✦ AI hint','critique('+k+',false)')+btn('Check my reasoning','critique('+k+',true)','dark')+'</div><div id=advice'+k+' aria-live=polite></div></div>'))
 }
 function line(parent,text){
 let p=document.createElement('p')
 p.style.whiteSpace='pre-wrap';p.textContent=text;parent.append(p)
 return p
 }
+function replyNode(parent,tag,value,style=''){
+const node=document.createElement(tag)
+node.className=style
+node.textContent=value
+parent.append(node)
+return node
+}
+function formatReply(body,text){
+// Only create known elements. Treat all tutor-provided markup as text.
+let list,paragraph
+for(let row of text.split(/\r?\n/)){
+row=row.trim()
+if(!row){list=paragraph=null;continue}
+const bullet=row.match(/^(\d+[.)]|[-*•])\s+/)
+const heading=/^#{1,6}\s+/.test(row)
+const next=/^(?:\*\*)?(?:your next step|next step|try this|your turn)\s*[:：]/i.test(row)
+let node
+if(bullet){
+const tag=/^\d/.test(bullet[1])?'ol':'ul'
+if(list?.localName!==tag)list=replyNode(body,tag,'')
+node=replyNode(list,'li','')
+row=row.slice(bullet[0].length)
+paragraph=null
+}else{
+list=null
+if(heading||next||!paragraph||/^\*\*[^*]+:/.test(row)){
+paragraph=replyNode(body,heading?'h4':'p','',next?'next-step':'')
+}else paragraph.append('\n')
+node=paragraph
+if(heading){row=row.replace(/^#+\s+/,'');paragraph=null}
+}
+for(const part of row.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)){
+if(part.startsWith('**')&&part.endsWith('**'))replyNode(node,'strong',part.slice(2,-2))
+else if(part.startsWith('`')&&part.endsWith('`'))replyNode(node,'code',part.slice(1,-1))
+else node.append(part)
+}
+}
+}
+function replyCard(box,title,text='',state=''){
+const card=replyNode(box,'div','','reply '+state)
+const head=replyNode(card,'div','','reply-head')
+replyNode(head,'span',state==='issue'?'!':'✦','reply-icon').setAttribute('aria-hidden','true')
+replyNode(head,'span',title)
+if(text){
+const body=replyNode(card,'div','','reply-body')
+formatReply(body,text)
+if(!state){
+const copy=replyNode(head,'button','Copy')
+copy.setAttribute('aria-label','Copy tutor response')
+copy.onclick=async()=>{
+try{await navigator.clipboard.writeText(text.replace(/\*\*|`/g,''));copy.textContent='Copied ✓'}
+catch{window.getSelection().selectAllChildren(body);copy.textContent='Selected'}
+setTimeout(()=>copy.textContent='Copy',2000)
+}
+}
+}
+return card
+}
 async function consult(n,mode,extra,box){
-let l=lessons[n],status=line(box,'Thinking…')
+let l=lessons[n],status=replyCard(box,({feedback:'Checking your reasoning…',hint:'Preparing a hint…',quiz:'Writing a question…'})[mode]||'Thinking…','','pending')
+function failed(message){
+status.remove()
+replyCard(box,'Tutor unavailable',message,'issue')
+}
 let buttons=[...box.parentElement.querySelectorAll('button:not(:disabled)')]
 buttons.forEach(b=>b.disabled=true)
 try{
 let r=await fetch('/tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,topic:l[0],lesson:[...l.slice(4,7),...units[n].slice(1,3)],...extra}),signal:AbortSignal.timeout(85000)})
 let data=await r.json()
-if(!r.ok){status.textContent=data.error||'Tutor unavailable.';return}
+if(!r.ok){failed(data.error||'Please try again.');return}
 status.remove()
-if(data.text)line(box,data.text)
+if(data.text)replyCard(box,({feedback:'Tutor feedback',hint:'A hint for you',explain:'Another way to see it'})[mode]||'Personal tutor',data.text)
 return data
-}catch{status.textContent='Tutor unavailable. Check the terminal and try again.'}
+}catch{failed('Check your connection and try again.')}
 finally{buttons.forEach(b=>b.disabled=false)}
 }
 async function helpMe(kind){
@@ -370,7 +458,7 @@ return
 }
 let question=q.value.trim()||(kind?'Explain this lesson differently.':'')
 if(!question){q.focus();return}
-line(box,'You · '+question)
+line(box,question).className='learner'
 let a=await consult(i,kind?'explain':'ask',{question,history:historyAI.slice(-2)},box)
 if(a&&box.isConnected){historyAI.push([question,a.text.slice(0,2200)]);if(q.value.trim()===question)q.value=''}
 }
@@ -381,14 +469,14 @@ let b=document.createElement('button');b.className='choice';b.textContent=s;area
 b.onclick=()=>{
 area.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===item.correct)x.style.background='#c0f487'})
 if(j!==item.correct)b.style.background='#ffd7c7'
-line(area,(j===item.correct?'Correct. ':'Answer: '+item.options[item.correct]+'. ')+item.explanation)
+replyCard(area,j===item.correct?'Correct':'Review your answer',(j===item.correct?'':'**Answer:** '+item.options[item.correct]+'\n\n')+item.explanation)
 }
 })
 }
 function critique(k,check){
 let box=el('advice'+k),u=units[i],l=lessons[i],response=(db.notes[i*3+k]||'').trim()
 box.replaceChildren()
-if(check&&!response)return line(box,'Write your reasoning first.')
+if(check&&!response)return replyCard(box,'Add your answer first','Write an attempt above, or ask for a hint to get started.','issue')
 let [problem,reference]=k?[u[k*3],u[k*3+2]]:l.slice(10)
 consult(i,check?'feedback':'hint',{problem,reference,response},box)
 }
